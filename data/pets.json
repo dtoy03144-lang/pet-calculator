@@ -5336,5 +5336,97 @@
    "Supper Time"
   ],
   "untradeable": false
+ },
+ "Khnum": {
+  "rarity": "Legendary",
+  "icon": "rbxassetid://111578544715785",
+  "description": "Inundation: Occasionally rams a plant and floods the area with a Nile puddle that speeds up plant growth and can make fruit Wet or Drenched!",
+  "passives": [
+   "Inundation"
+  ],
+  "untradeable": false
+ },
+ "Sobek": {
+  "rarity": "Divine",
+  "icon": "rbxassetid://102942764291292",
+  "description": "Royal Authority: Occasionally advances all other pets' cooldowns, grants your oldest pet a passive boost and your youngest pet an XP boost!",
+  "passives": [
+   "Royal Authority"
+  ],
+  "untradeable": false
+ },
+ "Ermine": {
+  "rarity": "Rare",
+  "icon": "rbxassetid://118530639058330",
+  "description": "Playful Winter: Occasionally plays with another pet, giving it a Small Pet Boost or Small XP Boost!",
+  "passives": [
+   "Playful Winter"
+  ],
+  "untradeable": false
+ },
+ "Snow Sloth": {
+  "rarity": "Legendary",
+  "icon": "rbxassetid://130855517356718",
+  "description": "Winter's Weary: Occasionally naps, speeding up nearby plant growth and granting XP to your pets. Leaves a nearby fruit Sleepy when it wakes!",
+  "passives": [
+   "Winter's Weary"
+  ],
+  "untradeable": false
+ },
+ "Musk Ox": {
+  "rarity": "Mythical",
+  "icon": "rbxassetid://138506520661440",
+  "description": "Ox of the Winter: Occasionally freezes a random fruit, with a chance to make it heavier!",
+  "passives": [
+   "Ox of the Winter"
+  ],
+  "untradeable": false
+ },
+ "Amarok": {
+  "rarity": "Divine",
+  "icon": "rbxassetid://121992102499154",
+  "description": "Winter Stalker: Boosts the XP of all other pets, or their passives if you have more than one Amarok & Howling Winter: Occasionally howls, granting XP to your pets and a chance to apply Permafrost to fruit!",
+  "passives": [
+   "Winter Stalker",
+   "Howling Winter"
+  ],
+  "untradeable": false
+ },
+ "GIANT Snow Sloth": {
+  "rarity": "Legendary",
+  "icon": "rbxassetid://139212593630746",
+  "description": "GIANT Winter's Weary: Occasionally naps, speeding up nearby plant growth and granting XP to your pets. Leaves a nearby fruit Sleepy when it wakes!",
+  "passives": [
+   "GIANT Winter's Weary"
+  ],
+  "untradeable": false
+ },
+ "GIANT Ermine": {
+  "rarity": "Rare",
+  "icon": "rbxassetid://84719765409671",
+  "description": "GIANT Playful Winter: Occasionally plays with another pet, giving it a Small Pet Boost or Small XP Boost!",
+  "passives": [
+   "GIANT Playful Winter"
+  ],
+  "untradeable": false
+ },
+ "Rainbow Musk Ox": {
+  "rarity": "Mythical",
+  "icon": "rbxassetid://74159764081678",
+  "description": "Rainbow Ox of the Winter: Occasionally freezes a random fruit, with a chance to make it heavier!",
+  "passives": [
+   "Rainbow Ox of the Winter"
+  ],
+  "untradeable": false
+ },
+ "Rainbow Amarok": {
+  "rarity": "Divine",
+  "icon": "rbxassetid://98906625034983",
+  "description": "Rainbow Winter Stalker: Boosts the XP of all other pets, or their passives if you have more than one Amarok & Rainbow Howling Winter: Occasionally howls, granting XP to your pets and a chance to apply Permafrost to fruit!",
+  "passives": [
+   "Rainbow Winter Stalker",
+   "Rainbow Howling Winter"
+  ],
+  "untradeable": false
  }
 }
