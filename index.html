@@ -263,7 +263,7 @@ const safe = (v, fallback) => {
   return Number.isFinite(n) ? n : fallback;
 };
 const num = (id, fallback) => safe($(id).value, fallback);
-const wAtAge = (w, target) => safe(w, 0) * safe(target, 0) / 10;
+const wAtAge = (w, target) => (safe(w, 0) / 1.1) * (1 + safe(target, 0) * .1);
 const current = () => ({
   name: $("petSearch").value.trim(),
   kg: num("kg", 1),
@@ -449,7 +449,7 @@ function render(){
   ].map(([k,v,sub]) => '<div class="card"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + sub + '</div></div>').join("");
 
   $("formula").innerHTML = r
-    ? '<strong>Formula:</strong> ' + s.kg + ' kg x target ' + s.target + ' / 10 = <strong>' +
+    ? '<strong>Formula:</strong> (' + s.kg + ' kg / 1.1) x (1 + ' + s.target + ' x 0.1) = <strong>' +
       fmt(r.eff, "Weight") + ' kg</strong>. Boost = ' +
       safe(BOOSTS[s.mut], 0) * 100 + '% mutation + ' + safe(TOYS[s.toy], 0) * 100 + '% toy = <strong>' +
       Math.round(r.boost * 100) + '%</strong>.'
