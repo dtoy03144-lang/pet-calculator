@@ -264,6 +264,7 @@ const safe = (v, fallback) => {
 };
 const num = (id, fallback) => safe($(id).value, fallback);
 const wAtAge = (w, target) => (safe(w, 0) / 1.1) * (1 + safe(target, 0) * .1);
+const effW = kg => kg <= 100 ? kg : kg <= 120 ? 100 + (kg - 100) * .25 : 105 + (kg - 120) * .1;
 const current = () => ({
   name: $("petSearch").value.trim(),
   kg: num("kg", 1),
@@ -304,7 +305,8 @@ function evalPassive(p, w, boost){
 function calcAbilities(s){
   const pet = PETS[s.name];
   if(!pet) return null;
-  const eff = wAtAge(s.kg, s.target);
+  const raw = wAtAge(s.kg, s.target);
+  const eff = effW(raw);
   const boost = safe(BOOSTS[s.mut], 0) + safe(TOYS[s.toy], 0);
   const list = [];
   for(const pn of pet.passives || []){
@@ -315,7 +317,7 @@ function calcAbilities(s){
   if(s.mut !== "None" && PASSIVES[mutKey]){
     list.push({name: mutKey, mut: true, ...evalPassive(PASSIVES[mutKey], eff, 0)});
   }
-  return {eff, boost, list, pet};
+  return {raw, eff, boost, list, pet};
 }
 
 /* ---------- combobox ---------- */
@@ -442,7 +444,7 @@ function render(){
   const pet = r ? r.pet : null;
 
   $("summary").innerHTML = [
-    ["Effective weight", r ? fmt(r.eff, "Weight") + " kg" : "-", "at target age " + s.target],
+    ["Effective weight", r ? fmt(r.raw, "Weight") + " kg" : "-", "at target age " + s.target],
     ["Mutation boost", r ? "+" + Math.round(r.boost * 100) + "%" : "-", "mutation + toy"],
     ["Rarity", pet ? pet.rarity : "-", pet && pet.untradeable ? "Untradeable" : "Pet rarity"],
     ["Abilities", r ? String(r.list.length) : "-", "active passives"]
@@ -450,9 +452,9 @@ function render(){
 
   $("formula").innerHTML = r
     ? '<strong>Formula:</strong> (' + s.kg + ' kg / 1.1) x (1 + ' + s.target + ' x 0.1) = <strong>' +
-      fmt(r.eff, "Weight") + ' kg</strong>. Boost = ' +
-      safe(BOOSTS[s.mut], 0) * 100 + '% mutation + ' + safe(TOYS[s.toy], 0) * 100 + '% toy = <strong>' +
-      Math.round(r.boost * 100) + '%</strong>.'
+      fmt(r.raw, "Weight") + ' kg</strong>. Ability weight (capped) = ' + fmt(r.eff, "Weight") +
+      ' kg. Boost = ' + safe(BOOSTS[s.mut], 0) * 100 + '% mutation + ' +
+      safe(TOYS[s.toy], 0) * 100 + '% toy = <strong>' + Math.round(r.boost * 100) + '%</strong>.'
     : '<strong>Formula:</strong> select a pet to see the calculation.';
 
   $("abilities").innerHTML = !r || !r.list.length
