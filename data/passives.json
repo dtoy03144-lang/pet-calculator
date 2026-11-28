@@ -4091,7 +4091,8 @@
    "Duration": {
     "Max": 60.0,
     "Base": 30.0,
-    "Scale": 0.3
+    "Scale": 0.3,
+    "Formatter": "Integer"
    }
   }
  },
@@ -7875,7 +7876,8 @@
    "XPAmount": {
     "Max": 2000.0,
     "Base": 1000.0,
-    "Scale": 10.0
+    "Scale": 10.0,
+    "Formatter": "Integer"
    },
    "Chance": {
     "Max": 6.0,
@@ -10807,6 +10809,16 @@
    }
   }
  },
+ "Mummified Pet Mutation": {
+  "Description": "<font color=\"rgb(240, 226, 190)\">M</font><font color=\"rgb(232, 215, 176)\">U</font><font color=\"rgb(224, 205, 163)\">M</font><font color=\"rgb(216, 194, 149)\">M</font><font color=\"rgb(208, 183, 136)\">I</font><font color=\"rgb(200, 172, 123)\">F</font><font color=\"rgb(192, 161, 109)\">I</font><font color=\"rgb(184, 151, 96)\">E</font><font color=\"rgb(176, 140, 82)\">D</font>: BIG boost to passive. Hunger drains 20% slower, but gains 20% less XP from all sources. After performing an ability, there is a <Chance>% chance it performs that ability again!",
+  "States": {
+   "Chance": {
+    "Max": 60.0,
+    "Base": 30.0,
+    "Scale": 0.3
+   }
+  }
+ },
  "Hiero Venom Pet Mutation": {
   "Description": "<font color=\"rgb(255, 200, 60)\">H</font><font color=\"rgb(239, 182, 74)\">I</font><font color=\"rgb(223, 164, 89)\">E</font><font color=\"rgb(207, 147, 103)\">R</font><font color=\"rgb(191, 129, 118)\">O</font> <font color=\"rgb(174, 111, 132)\">V</font><font color=\"rgb(158, 93, 147)\">E</font><font color=\"rgb(142, 76, 161)\">N</font><font color=\"rgb(126, 58, 176)\">O</font><font color=\"rgb(110, 40, 190)\">M</font><font color=\"rgb(110, 40, 190)\">: BIG boost to passive but drains <Amount>% XP/s from all other pets!</font>",
   "States": {
@@ -11059,6 +11071,381 @@
     "Max": 40.0,
     "Base": 20.0,
     "Scale": 0.2
+   }
+  }
+ },
+ "Wings of Light": {
+  "Description": "Every <Cooldown>m, flies up and shoots enchanting light at <Amount> different plants, eggs or crates in your garden, advancing growth, hatch time or open time by <AdvancementAmount>m! Has a <Chance>% chance to enchant an additional target after each hit!",
+  "States": {
+   "Cooldown": {
+    "Min": 450.0,
+    "Base": 900.0,
+    "Scale": -9.0,
+    "Formatter": "ColonTime"
+   },
+   "Amount": {
+    "Max": 8.0,
+    "Base": 4.0,
+    "Scale": 0.04
+   },
+   "AdvancementAmount": {
+    "Max": 2400.0,
+    "Base": 1200.0,
+    "Scale": 12.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 10.0,
+    "Base": 5.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Scarab of Rebirth": {
+  "Description": "Every <Cooldown>m, rolls a <Radius>-wide ball of ancient sand around your garden for <Duration>s, growing larger as it travels. Hits have a <Chance>% chance to grow plants by 2h, mutate fruits with Hieroglyphic, or age up pets! Has a <DungChance>% chance to roll dung instead, doubling all chances and bonuses!",
+  "States": {
+   "Cooldown": {
+    "Min": 600.0,
+    "Base": 1200.0,
+    "Scale": -12.0,
+    "Formatter": "ColonTime"
+   },
+   "Radius": {
+    "Max": 20.0,
+    "Base": 10.0,
+    "Scale": 0.1
+   },
+   "Duration": {
+    "Max": 40.0,
+    "Base": 20.0,
+    "Scale": 0.2
+   },
+   "Chance": {
+    "Max": 24.0,
+    "Base": 12.0,
+    "Scale": 0.12
+   },
+   "DungChance": {
+    "Max": 10.0,
+    "Base": 5.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Supper Time": {
+  "Description": "Every 15 minutes on the clock, feeds <Amount> pets in your garden, restoring up to <HungerAmout>% hunger. Each pet also gains XP equal to the percentage of hunger restored, based on the XP required for its next level!",
+  "States": {
+   "Amount": {
+    "Max": 8.0,
+    "Base": 4.0,
+    "Scale": 0.04
+   },
+   "HungerAmout": {
+    "Max": 20.0,
+    "Base": 10.0,
+    "Scale": 0.1
+   }
+  }
+ },
+ "Thankful Bear": {
+  "Description": "Every <Cooldown>m, visits a random Thanksgiving-themed cosmetic for a <Chance>% chance to apply the Thankful mutation to a random fruit within <Range> studs!",
+  "States": {
+   "Cooldown": {
+    "Min": 350.0,
+    "Base": 700.0,
+    "Scale": -7.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 30.0,
+    "Base": 15.0,
+    "Scale": 0.15
+   },
+   "Range": {
+    "Max": 60.0,
+    "Base": 30.0,
+    "Scale": 0.3
+   }
+  }
+ },
+ "Inundation": {
+  "Description": "Every <Cooldown>m, runs up to a plant and rams it, blessing it and creating a <Radius> stud range puddle from the Nile. Plants in the puddle grow <GrowthSpeed>x faster! Every fruit in the area has a <Chance>% chance to become Wet or Drenched!",
+  "States": {
+   "Cooldown": {
+    "Min": 300.0,
+    "Base": 600.0,
+    "Scale": -6.0,
+    "Formatter": "ColonTime"
+   },
+   "Radius": {
+    "Max": 24.0,
+    "Base": 12.0,
+    "Scale": 0.12
+   },
+   "GrowthSpeed": {
+    "Max": 3.0,
+    "Base": 1.5,
+    "Scale": 0.015
+   },
+   "Chance": {
+    "Max": 40.0,
+    "Base": 20.0,
+    "Scale": 0.2
+   }
+  }
+ },
+ "Royal Authority": {
+  "Description": "Every <Cooldown>m, advances cooldown of all other pets by <AdvancementAmount>s! Pet with the highest age gets a <Boost>% passive boost for <Duration>m, while lowest age gets <XPBoost>% XP boost for <Duration>m!",
+  "States": {
+   "Cooldown": {
+    "Min": 600.0,
+    "Base": 1200.0,
+    "Scale": -12.0,
+    "Formatter": "ColonTime"
+   },
+   "AdvancementAmount": {
+    "Max": 180.0,
+    "Base": 90.0,
+    "Scale": 1.0
+   },
+   "Boost": {
+    "Max": 16.0,
+    "Base": 8.0,
+    "Scale": 0.08
+   },
+   "XPBoost": {
+    "Max": 60.0,
+    "Base": 30.0,
+    "Scale": 0.3
+   },
+   "Duration": {
+    "Max": 140.0,
+    "Base": 70.0,
+    "Scale": 0.7,
+    "Formatter": "ColonTime"
+   }
+  }
+ },
+ "Playful Winter": {
+  "Description": "Every <Cooldown>m, goes to a pet and plays with it. That pet either gets a Small Pet Boost or Small XP Boost for <Duration>s!",
+  "States": {
+   "Cooldown": {
+    "Min": 240.0,
+    "Base": 480.0,
+    "Scale": -4.8,
+    "Formatter": "ColonTime"
+   },
+   "Duration": {
+    "Max": 180.0,
+    "Base": 90.0,
+    "Scale": 0.9,
+    "Formatter": "Integer"
+   }
+  }
+ },
+ "Winter's Weary": {
+  "Description": "Every <Cooldown>m, sleeps for <Duration>s and all plants within <Radius> stud range grow <GrowthMultiplier>x faster while pets gain <XPAmount>XP/s! When ability ends, a nearby fruit will gain Sleepy mutation!",
+  "States": {
+   "Cooldown": {
+    "Min": 300.0,
+    "Base": 600.0,
+    "Scale": -6.0,
+    "Formatter": "ColonTime"
+   },
+   "Duration": {
+    "Max": 30.0,
+    "Base": 15.0,
+    "Scale": 0.15
+   },
+   "Radius": {
+    "Max": 30.0,
+    "Base": 15.0,
+    "Scale": 0.15
+   },
+   "GrowthMultiplier": {
+    "Max": 4.0,
+    "Base": 2.0,
+    "Scale": 0.02
+   },
+   "XPAmount": {
+    "Max": 10.0,
+    "Base": 5.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Ox of the Winter": {
+  "Description": "Every <Cooldown>m, a random fruit in your garden gains the Frozen mutation. There is a <Chance>% chance the fruit gains an additional <WeightGain>kg, up to a maximum of 5x its base weight! Cannot be mimicked or refreshed.",
+  "States": {
+   "Cooldown": {
+    "Min": 300.0,
+    "Base": 600.0,
+    "Scale": -6.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 40.0,
+    "Base": 20.0,
+    "Scale": 0.2
+   },
+   "WeightGain": {
+    "Max": 2.0,
+    "Base": 1.0,
+    "Scale": 0.01
+   }
+  }
+ },
+ "Winter Stalker": {
+  "Description": "If this is the only Amarok in your garden: All other pets gain a <XPBoost>% XP boost. If you have more than one Amarok in your garden: All other pets gain a <PassiveBoost>% Passive boost. These effects do not stack with other Amaroks.",
+  "States": {
+   "XPBoost": {
+    "Max": 30.0,
+    "Base": 15.0,
+    "Scale": 0.15
+   },
+   "PassiveBoost": {
+    "Max": 10.0,
+    "Base": 5.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Howling Winter": {
+  "Description": "Every <Cooldown>m, every other pet has a <Chance>% chance to gain <XPAmount>XP! For every pet that gained XP: <FruitAmount> random fruits have a chance to get Permafrost mutation!",
+  "States": {
+   "Cooldown": {
+    "Min": 500.0,
+    "Base": 1000.0,
+    "Scale": -10.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 60.0,
+    "Base": 30.0,
+    "Scale": 0.3
+   },
+   "XPAmount": {
+    "Max": 12000.0,
+    "Base": 6000.0,
+    "Scale": 60.0
+   },
+   "FruitAmount": {
+    "Max": 4.0,
+    "Base": 2.0,
+    "Scale": 0.02,
+    "Formatter": "Integer"
+   }
+  }
+ },
+ "GIANT Playful Winter": {
+  "Description": "Every <Cooldown>m, goes to a pet and plays with it. That pet either gets a Small Pet Boost or Small XP Boost for <Duration>s!",
+  "States": {
+   "Cooldown": {
+    "Min": 200.0,
+    "Base": 400.0,
+    "Scale": -4.8,
+    "Formatter": "ColonTime"
+   },
+   "Duration": {
+    "Max": 220.0,
+    "Base": 110.0,
+    "Scale": 0.9,
+    "Formatter": "Integer"
+   }
+  }
+ },
+ "GIANT Winter's Weary": {
+  "Description": "Every <Cooldown>m, sleeps for <Duration>s and all plants within <Radius> stud range grow <GrowthMultiplier>x faster while pets gain <XPAmount>XP/s! When ability ends, a nearby fruit will gain Sleepy mutation!",
+  "States": {
+   "Cooldown": {
+    "Min": 250.0,
+    "Base": 500.0,
+    "Scale": -6.0,
+    "Formatter": "ColonTime"
+   },
+   "Duration": {
+    "Max": 33.0,
+    "Base": 18.0,
+    "Scale": 0.15,
+    "Formatter": "Integer"
+   },
+   "Radius": {
+    "Max": 35.0,
+    "Base": 20.0,
+    "Scale": 0.15
+   },
+   "GrowthMultiplier": {
+    "Max": 5.0,
+    "Base": 3.0,
+    "Scale": 0.02
+   },
+   "XPAmount": {
+    "Max": 14.0,
+    "Base": 8.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Rainbow Ox of the Winter": {
+  "Description": "Every <Cooldown>m, a random fruit in your garden gains the Frozen mutation. There is a <Chance>% chance the fruit gains an additional <WeightGain>kg, up to a maximum of 5x its base weight! Cannot be mimicked or refreshed.",
+  "States": {
+   "Cooldown": {
+    "Min": 250.0,
+    "Base": 500.0,
+    "Scale": -6.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 50.0,
+    "Base": 30.0,
+    "Scale": 0.2
+   },
+   "WeightGain": {
+    "Max": 4.0,
+    "Base": 2.0,
+    "Scale": 0.01
+   }
+  }
+ },
+ "Rainbow Winter Stalker": {
+  "Description": "If this is the only Amarok in your garden: All other pets gain a <XPBoost>% XP boost. If you have more than one Amarok in your garden: All other pets gain a <PassiveBoost>% Passive boost. These effects do not stack with other Amaroks.",
+  "States": {
+   "XPBoost": {
+    "Max": 35.0,
+    "Base": 20.0,
+    "Scale": 0.15
+   },
+   "PassiveBoost": {
+    "Max": 15.0,
+    "Base": 10.0,
+    "Scale": 0.05
+   }
+  }
+ },
+ "Rainbow Howling Winter": {
+  "Description": "Every <Cooldown>m, every other pet has a <Chance>% chance to gain <XPAmount>XP! For every pet that gained XP: <FruitAmount> random fruits have a chance to get Permafrost mutation!",
+  "States": {
+   "Cooldown": {
+    "Min": 400.0,
+    "Base": 900.0,
+    "Scale": -10.0,
+    "Formatter": "ColonTime"
+   },
+   "Chance": {
+    "Max": 65.0,
+    "Base": 35.0,
+    "Scale": 0.3
+   },
+   "XPAmount": {
+    "Max": 14000.0,
+    "Base": 7000.0,
+    "Scale": 60.0
+   },
+   "FruitAmount": {
+    "Max": 6.0,
+    "Base": 3.0,
+    "Scale": 0.02,
+    "Formatter": "Integer"
    }
   }
  }
