@@ -263,8 +263,7 @@ const safe = (v, fallback) => {
   return Number.isFinite(n) ? n : fallback;
 };
 const num = (id, fallback) => safe($(id).value, fallback);
-const effW = kg => kg <= 100 ? kg : kg <= 120 ? 100 + (kg - 100) * .25 : 105 + (kg - 120) * .1;
-const wAtAge = (w, a1, a2) => w / (a1 + 10) * (a2 + 10);
+const wAtAge = (w, target) => safe(w, 0) * safe(target, 0) / 10;
 const current = () => ({
   name: $("petSearch").value.trim(),
   kg: num("kg", 1),
@@ -305,7 +304,7 @@ function evalPassive(p, w, boost){
 function calcAbilities(s){
   const pet = PETS[s.name];
   if(!pet) return null;
-  const eff = effW(wAtAge(safe(s.kg, 1), safe(s.age, 1), safe(s.target, 100)));
+  const eff = wAtAge(s.kg, s.target);
   const boost = safe(BOOSTS[s.mut], 0) + safe(TOYS[s.toy], 0);
   const list = [];
   for(const pn of pet.passives || []){
@@ -450,8 +449,8 @@ function render(){
   ].map(([k,v,sub]) => '<div class="card"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + sub + '</div></div>').join("");
 
   $("formula").innerHTML = r
-    ? '<strong>Formula:</strong> ' + s.kg + ' kg at age ' + s.age + ' scaled to age ' + s.target +
-      ' = <strong>' + fmt(r.eff, "Weight") + ' kg</strong>. Boost = ' +
+    ? '<strong>Formula:</strong> ' + s.kg + ' kg x target ' + s.target + ' / 10 = <strong>' +
+      fmt(r.eff, "Weight") + ' kg</strong>. Boost = ' +
       safe(BOOSTS[s.mut], 0) * 100 + '% mutation + ' + safe(TOYS[s.toy], 0) * 100 + '% toy = <strong>' +
       Math.round(r.boost * 100) + '%</strong>.'
     : '<strong>Formula:</strong> select a pet to see the calculation.';
